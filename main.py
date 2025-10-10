@@ -1,6 +1,6 @@
 from enum import auto
 from multiprocessing import synchronize
-
+from fastapi.middleware.cors import CORSMiddleware
 from tkinter.messagebox import RETRY
 from warnings import deprecated
 from fastapi import Depends, FastAPI, HTTPException,Response,status
@@ -22,8 +22,15 @@ from config import settings
 
 
 models.Base.metadata.create_all(bind=engine)
-
+origins=["*"]
 app=FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(post.router,prefix="/posts",tags=["Posts"])
 app.include_router(user.router,prefix="/users",tags=["Users"])
