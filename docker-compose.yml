@@ -1,0 +1,30 @@
+services:
+  api:
+    build: .
+    depends_on:
+      - postgres
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_HOSTNAME: postgres
+      DATABASE_PORT: 5432
+      DATABASE_PASSWORD: 01292
+      DATABASE_USERNAME: postgres
+      DATABASE_NAME: fastapi
+      ALGORITHM: HS256
+      SECRET_KEY: HELLOWORLD
+      ACCESS_TOKEN_EXPIRE_MINUTES: 180
+
+  postgres:
+    image: postgres:15   # <- Buraya postgres imajı ekledik
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 01292
+      POSTGRES_DB: fastapi
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-db:/var/lib/postgresql/data
+
+volumes:
+  postgres-db:
