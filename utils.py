@@ -1,9 +1,8 @@
-from passlib.context import CryptContext
+from passlib.hash import bcrypt
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+def hash(password: str) -> str:
+    # 72 byte limiti nedeniyle şifreyi kısaltıyoruz
+    return bcrypt.hash(password[:72])
 
-def hash(password: str):
-    return pwd_context.hash(password[:72])  # 72 byte sınırını aşmayın
-
-def verify(plain_password, hashed_password):
-    return pwd_context.verify(plain_password[:72], hashed_password)
+def verify(password: str, hashed_password: str) -> bool:
+    return bcrypt.verify(password[:72], hashed_password)
