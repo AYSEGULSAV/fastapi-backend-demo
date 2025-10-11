@@ -1,4 +1,5 @@
 from pydantic_settings import BaseSettings
+import os
 
 class Settings(BaseSettings):
     database_hostname: str
@@ -11,6 +12,7 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int
 
     class Config:
-        env_file = ".env"
+        env_file = ".env"  
+        env_file_encoding = 'utf-8'
 
 settings = Settings()
