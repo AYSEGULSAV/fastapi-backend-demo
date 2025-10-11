@@ -17,7 +17,7 @@ def login(user_credentials:schemas.UserLogin,db:Session=Depends(get_db)):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Invalid Credntials")
     
     #create token
-    access_token=oauth2.create_acess_token({"user_id":user.id})
+    access_token=oauth2.create_access_token({"user_id":user.id})
 
     return {"access_token":access_token, "token_type":"bearer"}
 
