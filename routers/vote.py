@@ -2,7 +2,7 @@ from fastapi import APIRouter, FastAPI , HTTPException,Response,status,Depends,A
 import schemas,database,models,oauth2
 from sqlalchemy.orm import Session
 
-router= APIRouter(prefix="/vote" ,tags=["vote"])
+router= APIRouter(prefix="/vote/" ,tags=["vote"])
 
 @router.post("/",status_code=status.HTTP_201_CREATED)
 def vote(vote:schemas.Vote,db:Session=Depends(database.get_db),
