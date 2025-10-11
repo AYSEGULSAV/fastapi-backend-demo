@@ -36,7 +36,7 @@ def read_root():
     return {"message": "API is working!"}
 
 app.include_router(post.router,prefix="/posts/",tags=["Posts"])
-app.include_router(user.router,prefix="/users",tags=["Users"])
+app.include_router(user.router,prefix="/users/",tags=["Users"])
 app.include_router(auth.router)
 app.include_router(vote.router)
 
