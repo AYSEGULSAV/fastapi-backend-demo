@@ -31,6 +31,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+@app.get("/")
+def read_root():
+    return {"message": "API is working!"}
 
 app.include_router(post.router,prefix="/posts",tags=["Posts"])
 app.include_router(user.router,prefix="/users",tags=["Users"])
