@@ -11,7 +11,7 @@ services:
     environment:
       DATABASE_HOSTNAME: postgres
       DATABASE_PORT: 5432
-      DATABASE_PASSWORD: 01292
+      DATABASE_PASSWORD: xxx
       DATABASE_USERNAME: postgres
       DATABASE_NAME: fastapi
       ALGORITHM: HS256
